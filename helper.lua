@@ -3,9 +3,9 @@ local UI = require('openmw.ui')
 local Util = require('openmw.util')
 local v2 = Util.vector2
 
-local templates = {}
+local helper = {}
 
-templates.padding = function(x, y, x_r, y_r)
+helper.padding = function(x, y, x_r, y_r)
 
     local prop
     if x or y then
@@ -23,7 +23,7 @@ templates.padding = function(x, y, x_r, y_r)
     }
 end
 
-function templates.deepCopy(original)
+function helper.deepCopy(original)
     if type(original) ~= "table" then
         return original
     end
@@ -31,7 +31,7 @@ function templates.deepCopy(original)
     local copy = {}
 
     for key, value in pairs(original) do
-        copy[templates.deepCopy(key)] = templates.deepCopy(value)
+        copy[helper.deepCopy(key)] = helper.deepCopy(value)
     end
 
     return copy
@@ -49,7 +49,7 @@ end
 ---@param anchor openmw.util.Vector2?
 ---@param relativePosition openmw.util.Vector2?
 ---@return table
-templates.flex = function(items, name, horizontal, arrange, align, gap_x, gap_y, size, anchor, relativePosition)
+helper.flex = function(items, name, horizontal, arrange, align, gap_x, gap_y, size, anchor, relativePosition)
 
     -- defaults
     arrange = arrange or UI.ALIGNMENT.Start
@@ -80,10 +80,10 @@ templates.flex = function(items, name, horizontal, arrange, align, gap_x, gap_y,
     
     if horizontal then
         -- Horizontal list, first add padding above and below to individual items
-        padding = templates.padding(1, gap_y)
+        padding = helper.padding(1, gap_y)
     else
         -- Vertical list, first add padding infront and behind to individual items
-        padding = templates.padding(gap_x, 1)
+        padding = helper.padding(gap_x, 1)
     end
 
     for index, item in ipairs(items) do
@@ -115,9 +115,9 @@ templates.flex = function(items, name, horizontal, arrange, align, gap_x, gap_y,
     -- create main horizontal or vertical with padding
     local content = {}
     if horizontal then
-        padding = templates.padding(gap_x, 1)
+        padding = helper.padding(gap_x, 1)
     else
-        padding = templates.padding(1, gap_y)
+        padding = helper.padding(1, gap_y)
     end
 
     table.insert(content, padding)
@@ -150,10 +150,10 @@ templates.flex = function(items, name, horizontal, arrange, align, gap_x, gap_y,
     }
 end
 
-templates.print = function(debug, file_name, string)
+helper.print = function(debug, file_name, string)
     if debug then
         print(file_name .. ": " .. string)
     end
 end
 
-return templates
+return helper

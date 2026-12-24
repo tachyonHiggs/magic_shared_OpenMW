@@ -5,6 +5,11 @@ local storage = require('openmw.storage')
 
 local vendor = {}
 
+vendor.get_player_gold = function()
+    return types.Actor.inventory(self):countOf('Gold_001')
+end
+
+
 vendor.calculate_base_price = function(base_cost, type, is_ammo)
     local price = 1
 

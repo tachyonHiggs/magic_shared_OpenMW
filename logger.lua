@@ -31,7 +31,6 @@ function Logger.logLevel(self)
 end
 
 function Logger.logMessage(name, level, message, ...)
-    print("name: ", name)
     local msg = (type(message) == "string" and select('#', ...) > 0) and strFormat(message, ...) or message
     if type(msg) == "string" then
         print(strFormat("[%s]:[%s]:%s", name, level, msg))

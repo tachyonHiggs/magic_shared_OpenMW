@@ -199,4 +199,34 @@ effect_magnitude.get_unit_string_from_id = function(id)
     return string
 end
 
+
+---@param id string
+---@return string
+effect_magnitude.get_unit_plural = function(id) 
+
+    local string
+    local magnitude_unit = effect_magnitude.get_unit_from_id(id)
+
+    if magnitude_unit == Units.MDT_Feet then
+        string = "s"
+
+    elseif magnitude_unit == Units.MDT_Level then
+        string = "s"
+
+    elseif magnitude_unit == Units.MDT_Percentage then
+        string = ""
+
+    elseif magnitude_unit == Units.MDT_Points then
+        string = "s"
+
+    elseif magnitude_unit == Units.MDT_TimesInt then -- TODO: this one might not work as expected
+        string = ""
+
+    else -- Units.MDT_None
+        string = ""
+    end
+
+    return string
+end
+
 return effect_magnitude

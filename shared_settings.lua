@@ -50,16 +50,6 @@ shared_settings.Effect_Cost = {
 
 shared_settings.Cheats = {
     {
-        key = 'free_spells_from_vendors',
-        renderer = 'checkbox',
-        name = 'Free Spells from Vendors',
-        description = 'When enabled, Spells created by Vendors are free and cost 0 gold',
-        default = false,
-        argument = {
-            disabled = false,
-        }
-    },
-    {
         key = 'show_all_magic_effects',
         renderer = 'checkbox',
         name = 'Show all Magic effects',
